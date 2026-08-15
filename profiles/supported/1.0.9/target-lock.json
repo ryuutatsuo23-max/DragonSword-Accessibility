@@ -1,0 +1,8 @@
+{
+  "format_version": 1,
+  "build_executable_sha256": "3dddcee474825310000a4cd24239ae5c8b76ef81bac223c9f3d52565816a0cea",
+  "offsets": {
+    "field_character_targeting_component_v2": "0x1798",
+    "targeting_component_lock_on_target": "0x00B8"
+  }
+}

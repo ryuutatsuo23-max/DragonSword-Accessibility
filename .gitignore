@@ -54,7 +54,8 @@ SDK/
 usmap/
 *.usmap
 
-# Future user-owned application state
+# Future user-owned application state; reviewed profiles/supported/ packs use
+# non-local filenames and remain trackable.
 profiles/user/
 teams/user/
 settings/user/

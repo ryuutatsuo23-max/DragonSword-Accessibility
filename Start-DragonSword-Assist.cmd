@@ -44,18 +44,18 @@ if not exist "src\dragonsword_accessibility\__main__.py" (
     set "DSA_EXIT_CODE=1"
     goto refuse
 )
-if not exist "profiles\user\build.local.json" (
-    echo ERROR: Missing required build profile.
+if not exist "profiles\supported\1.0.9\build.json" (
+    echo ERROR: Missing supported profile: profiles\supported\1.0.9\build.json
     set "DSA_EXIT_CODE=1"
     goto refuse
 )
-if not exist "profiles\user\active-slot.local.json" (
-    echo ERROR: Missing required active-slot profile.
+if not exist "profiles\supported\1.0.9\active-slot.base0.json" (
+    echo ERROR: Missing supported profile: profiles\supported\1.0.9\active-slot.base0.json
     set "DSA_EXIT_CODE=1"
     goto refuse
 )
-if not exist "profiles\user\target-lock.local.json" (
-    echo ERROR: Missing required target-lock profile.
+if not exist "profiles\supported\1.0.9\target-lock.json" (
+    echo ERROR: Missing supported profile: profiles\supported\1.0.9\target-lock.json
     set "DSA_EXIT_CODE=1"
     goto refuse
 )
@@ -75,11 +75,13 @@ echo Steam and DragonSword should not be elevated.
 echo The assist works only while DragonSword is foreground.
 echo.
 
-py -m dragonsword_accessibility --basic-attack-assist --basic-attack-interval-ms 500 --basic-attack-max-actions 240 --keyboard-layout "%DSA_LAYOUT%" --build-profile "profiles\user\build.local.json" --verify-read-path --observation-profile "profiles\user\active-slot.local.json" --target-observation-profile "profiles\user\target-lock.local.json"
+py -m dragonsword_accessibility --basic-attack-assist --basic-attack-interval-ms 500 --basic-attack-max-actions 240 --keyboard-layout "%DSA_LAYOUT%" --build-profile "profiles\supported\1.0.9\build.json" --verify-read-path --observation-profile "profiles\supported\1.0.9\active-slot.base0.json" --target-observation-profile "profiles\supported\1.0.9\target-lock.json"
 set "DSA_EXIT_CODE=%ERRORLEVEL%"
 if not "%DSA_EXIT_CODE%"=="0" (
     echo.
     echo ERROR: DragonSword Accessibility exited with code %DSA_EXIT_CODE%.
+    echo Startup was refused. This profile pack accepts only the exact validated DragonSword 1.0.9 executable.
+    echo Verify the game version and do not edit profile digests or offsets to bypass validation.
     goto refuse
 )
 

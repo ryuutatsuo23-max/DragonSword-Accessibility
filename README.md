@@ -21,8 +21,18 @@ The helper fails closed when the compatible build profile, read path, foreground
 - No background input.
 - No general-purpose arbitrary keyboard or mouse automation.
 - No packaged executable yet.
-- Exact-build local profiles are required and are not distributed.
+- Only the exact validated DragonSword 1.0.9 Windows/Steam build is supported.
 - A game update invalidates prior live-profile authority until exact-build onboarding is repeated.
+
+## Supported builds
+
+| Game version | Platform | Profile status | Capability | Safety warning |
+| --- | --- | --- | --- | --- |
+| 1.0.9 | Windows / Steam | Live validated | Foreground target-gated `BASIC_ATTACK` assist | Executable mismatch is refused |
+
+The executable must match the validated build exactly. Any size or hash
+mismatch is refused; do not edit profile digests or offsets to bypass this
+check.
 
 ## Requirements
 
@@ -30,32 +40,31 @@ The helper fails closed when the compatible build profile, read path, foreground
 - Python 3.11 or newer, as declared in `pyproject.toml`.
 - PySide6 6.8 or newer and lower than 7; installation resolves this project dependency.
 - DragonSword and Steam running normally, without elevation, when using the live assist.
-- Three compatible, private exact-build profile files already present locally.
 
 ## Installation
 
-From PowerShell in the repository directory:
+Clone the repository, then install it from PowerShell:
 
 ```powershell
+git clone https://github.com/ryuutatsuo23-max/DragonSword-Accessibility.git
+cd DragonSword-Accessibility
 py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -e .
 ```
 
 Installation may require access to your configured Python package index. This repository does not download or install anything from its launcher.
 
-## Local profiles
+## Supported profile pack
 
-Live use requires compatible private profile files at these local paths:
+The validated DragonSword 1.0.9 profile pack is included under
+`profiles\supported\1.0.9\`. The launcher selects its exact build, active-slot
+base-0, and target-lock profiles automatically.
 
-```text
-profiles\user\build.local.json
-profiles\user\active-slot.local.json
-profiles\user\target-lock.local.json
-```
-
-Profiles are specific to one exact executable build. They contain local build-validation and read-only observation metadata, must not be committed, and are excluded by `.gitignore`. This public repository does not provide profiles, executable identities, offsets, hashes, dumps, SDK exports, or onboarding evidence.
-
-Never make a profile appear compatible by changing only its declared build identity. After any game update, repeat the complete onboarding and validation process before live use.
+Advanced or new-build profiles remain local and ignored until they complete a
+separate validation, strict-parser, privacy, and promotion review. Users of a
+different build cannot safely use the assist yet. Every future game update
+requires a new separately validated versioned profile directory; never make an
+old profile appear compatible by changing its digest or offsets.
 
 ## Launching
 
@@ -71,13 +80,16 @@ For QWERTY:
 .\Start-DragonSword-Assist.cmd qwerty
 ```
 
-`BASIC_ATTACK` is the left mouse button for both layouts. The private compatible profile files listed above must already exist locally. The launcher accepts only no argument, `azerty`, or `qwerty`; it does not forward arbitrary arguments.
+`BASIC_ATTACK` is the left mouse button for both layouts. The launcher accepts
+only no argument, `azerty`, or `qwerty`; it does not forward arbitrary
+arguments. It refuses to start if a supported profile is missing, and the
+application refuses an incompatible local executable.
 
 ## Usage and safety
 
-1. Start Steam and DragonSword normally, without elevation.
+1. Start the matching DragonSword 1.0.9 build normally, without elevation.
 2. Lock a target in DragonSword.
-3. Start the helper with the launcher.
+3. Double-click `Start-DragonSword-Assist.cmd`.
 4. Press F8 to enable the bounded assist.
 5. Press F8 again to disable it, F9 for an emergency stop, or F10 for a clean quit.
 
@@ -97,9 +109,15 @@ The test suite uses injected or synthetic dependencies. Do not substitute real p
 
 ## Privacy and publication policy
 
-Do not commit local profiles, logs, captures, screenshots, settings, caches, saves, executables, dumps, SDK exports, reverse-engineering projects, or generated evidence. Do not publish process identifiers, handles, addresses, pointers, raw memory, account information, party information, or target identities.
+Do not commit local/private profiles, logs, captures, screenshots, settings,
+caches, saves, executables, dumps, SDK exports, reverse-engineering projects, or
+generated evidence. Do not publish process identifiers, handles, runtime
+addresses, pointers, raw memory, account information, party information, or
+target identities. The included supported pack is limited to reviewed,
+strict-parser read-only metadata for one exact executable build.
 
-Only synthetic fixtures belong in public tests. Exact-build evidence remains local and must be revalidated for each supported game build.
+Only synthetic fixtures belong in public tests. Raw exact-build evidence
+remains local and must be revalidated for each supported game build.
 
 ## TODO roadmap
 

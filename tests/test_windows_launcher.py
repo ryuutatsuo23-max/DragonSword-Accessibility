@@ -42,10 +42,10 @@ class WindowsLauncherContractTests(unittest.TestCase):
             "py -m dragonsword_accessibility --basic-attack-assist "
             "--basic-attack-interval-ms 500 --basic-attack-max-actions 240 "
             '--keyboard-layout "%DSA_LAYOUT%" '
-            '--build-profile "profiles\\user\\build.local.json" '
+            '--build-profile "profiles\\supported\\1.0.9\\build.json" '
             "--verify-read-path "
-            '--observation-profile "profiles\\user\\active-slot.local.json" '
-            '--target-observation-profile "profiles\\user\\target-lock.local.json"',
+            '--observation-profile "profiles\\supported\\1.0.9\\active-slot.base0.json" '
+            '--target-observation-profile "profiles\\supported\\1.0.9\\target-lock.json"',
         )
         self.assertEqual(
             sum(line.startswith("py -m dragonsword_accessibility ") for line in self.lines),
@@ -62,11 +62,31 @@ class WindowsLauncherContractTests(unittest.TestCase):
         self.assertIn("where.exe py >nul 2>nul", self.lines)
         for path in (
             r"src\dragonsword_accessibility\__main__.py",
-            r"profiles\user\build.local.json",
-            r"profiles\user\active-slot.local.json",
-            r"profiles\user\target-lock.local.json",
+            r"profiles\supported\1.0.9\build.json",
+            r"profiles\supported\1.0.9\active-slot.base0.json",
+            r"profiles\supported\1.0.9\target-lock.json",
         ):
             self.assertIn(f'if not exist "{path}" (', self.lines)
+
+    def test_missing_and_incompatible_profiles_have_clear_refusals(self) -> None:
+        for path in (
+            r"profiles\supported\1.0.9\build.json",
+            r"profiles\supported\1.0.9\active-slot.base0.json",
+            r"profiles\supported\1.0.9\target-lock.json",
+        ):
+            self.assertIn(
+                f"    echo ERROR: Missing supported profile: {path}", self.lines
+            )
+        self.assertIn(
+            "    echo Startup was refused. This profile pack accepts only the exact "
+            "validated DragonSword 1.0.9 executable.",
+            self.lines,
+        )
+        self.assertIn(
+            "    echo Verify the game version and do not edit profile digests or "
+            "offsets to bypass validation.",
+            self.lines,
+        )
 
     def test_startup_text_states_controls_and_foreground_requirements(self) -> None:
         for message in (
